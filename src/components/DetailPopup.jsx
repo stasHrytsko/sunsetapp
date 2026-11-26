@@ -10,8 +10,8 @@ export default function DetailPopup({ detail, onClose }) {
   if (!detail) return null;
 
   return (
-    <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "flex-end", justifyContent: "center", backdropFilter: "blur(4px)" }}>
-      <div onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 440, maxHeight: "80vh", overflowY: "auto", background: "linear-gradient(180deg, #1e1535 0%, #16112a 100%)", borderRadius: "20px 20px 0 0", padding: "20px 20px 32px", WebkitOverflowScrolling: "touch" }}>
+    <div className="sa-pop-wrap" onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "flex-end", justifyContent: "center", backdropFilter: "blur(4px)" }}>
+      <div className="sa-pop" onClick={e => e.stopPropagation()} style={{ width: "100%", maxWidth: 440, maxHeight: "80vh", overflowY: "auto", background: "linear-gradient(180deg, #1e1535 0%, #16112a 100%)", borderRadius: "20px 20px 0 0", padding: "20px 20px 32px", WebkitOverflowScrolling: "touch" }}>
 
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>

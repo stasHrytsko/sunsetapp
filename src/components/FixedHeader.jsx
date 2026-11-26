@@ -16,7 +16,7 @@ export default function FixedHeader({ forecast, selectedDay, onSelect, activeSec
       borderBottom: "1px solid rgba(255,255,255,0.06)",
       padding: "env(safe-area-inset-top, 48px) 0 8px",
     }}>
-      <div style={{ maxWidth: 420, margin: "0 auto", padding: "0 12px" }}>
+      <div className="sa-head" style={{ maxWidth: 420, margin: "0 auto", padding: "0 12px" }}>
         {/* Calendar */}
         <div style={{ display: "flex", gap: 3, marginBottom: 8 }}>
           {forecast.map((day, i) => {

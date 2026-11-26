@@ -95,20 +95,33 @@ export default function SunsetApp() {
   const rankedSpots = rankSpots(spots, dayData, userLoc?.lat, userLoc?.lng, sunsetType?.type);
 
   return (
-    <div style={{ minHeight: "100vh", background: "linear-gradient(170deg,#0f0c1a 0%,#1a1230 20%,#2a1740 40%,#3d1d4a 55%,#4d2245 68%,#3a1835 85%,#1a0f22 100%)", fontFamily: "'Segoe UI',system-ui,-apple-system,sans-serif", color: "#fff", overflowX: "hidden" }}>
+    <div className="sa-root" style={{ minHeight: "100vh", background: "linear-gradient(170deg,#0f0c1a 0%,#1a1230 20%,#2a1740 40%,#3d1d4a 55%,#4d2245 68%,#3a1835 85%,#1a0f22 100%)", fontFamily: "'Segoe UI',system-ui,-apple-system,sans-serif", color: "#fff", overflowX: "hidden" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
         *{box-sizing:border-box;margin:0;padding:0} body{margin:0;background:#0f0c1a}
         html{scroll-behavior:smooth} button{font-family:inherit}
         @keyframes glow{0%,100%{filter:blur(40px) brightness(0.6)}50%{filter:blur(50px) brightness(0.9)}}
+        @media (min-width:1024px){
+          .sa-head{max-width:1120px!important;padding:0 40px!important}
+          .sa-main{max-width:1120px!important;padding:170px 40px 40px!important;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:56px;align-items:start}
+          .sa-foot{grid-column:1/-1}
+          .sa-root{overflow-x:clip!important}
+          .sa-glow{left:calc(50% - 300px)!important}
+          .sa-pop-wrap{align-items:center!important}
+          .sa-pop{max-width:520px!important;border-radius:20px!important}
+        }
+        @media (min-width:1024px) and (min-height:900px){
+          .sa-left{position:sticky;top:150px}
+        }
       `}</style>
 
       <FixedHeader forecast={weekForecast} selectedDay={selectedDay} onSelect={setSelectedDay} activeSection={activeSection} onNavClick={handleNavClick} />
 
-      <div style={{ position: "fixed", top: "15%", left: "50%", transform: "translateX(-50%)", width: 280, height: 280, borderRadius: "50%", background: `radial-gradient(circle,${verdict.color}22 0%,transparent 70%)`, animation: "glow 4s ease-in-out infinite", pointerEvents: "none", zIndex: 0 }} />
+      <div className="sa-glow" style={{ position: "fixed", top: "15%", left: "50%", transform: "translateX(-50%)", width: 280, height: 280, borderRadius: "50%", background: `radial-gradient(circle,${verdict.color}22 0%,transparent 70%)`, animation: "glow 4s ease-in-out infinite", pointerEvents: "none", zIndex: 0 }} />
 
-      <div style={{ maxWidth: 420, margin: "0 auto", padding: "0 20px 40px", position: "relative", zIndex: 1, paddingTop: 170 }}>
+      <div className="sa-main" style={{ maxWidth: 420, margin: "0 auto", padding: "0 20px 40px", position: "relative", zIndex: 1, paddingTop: 170 }}>
 
+        <div className="sa-left">
         {/* SCORE */}
         <div id="score">
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 14 }}>
@@ -123,6 +136,9 @@ export default function SunsetApp() {
           <Countdown sunset={dayData.sunset} now={now} selectedDay={selectedDay} />
           <SunsetTimeline goldenHour={dayData.goldenHour} sunset={dayData.sunset} />
         </div>
+        </div>
+
+        <div>
 
         {/* FACTORS */}
         <div id="factors" style={{ marginBottom: 28 }}>
@@ -197,8 +213,9 @@ export default function SunsetApp() {
           {rankedSpots.map((s, i) => <SpotCard key={s.id} spot={s} index={i} onDelete={handleDeleteSpot} />)}
           <AddSpotForm onAdd={handleAddSpot} />
         </div>
+        </div>
 
-        <div style={{ textAlign: "center", fontSize: 10, color: "rgba(255,255,255,0.12)", paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.04)", paddingTop: 14 }}>
+        <div className="sa-foot" style={{ textAlign: "center", fontSize: 10, color: "rgba(255,255,255,0.12)", paddingBottom: 20, borderTop: "1px solid rgba(255,255,255,0.04)", paddingTop: 14 }}>
           Open-Meteo API · SunCalc · Valencia
         </div>
       </div>
