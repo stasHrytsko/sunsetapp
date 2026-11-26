@@ -1,43 +1,25 @@
-# sunsetapp
+# Sunset Valencia
 
-Структура кода (блоки сверху вниз)
+Should you go out for the sunset tonight? The app scores each evening of the coming week from 0 to 100, explains the verdict, and suggests where in Valencia to watch it.
 
-SunCalc (~строки 1–50) — астрономия. Считает время заката, golden hour, азимут. Трогать не нужно — математика стабильная.
+## How it works
 
-Config — VALENCIA = { lat, lng }. Если захочешь другой город — меняешь тут.
+- **Astronomy** (`src/lib/sunCalc.js`) — sunset time, golden hour and sun azimuth.
+- **Weather** (`src/api/weather.js`) — hourly cloud cover by layer (low, mid, high), humidity, visibility, wind and pressure from Open-Meteo, plus PM10 / PM2.5 from the Open-Meteo air-quality API, taken at the hour of sunset.
+- **Scoring** (`src/utils/scoring.js`) — a weighted score from those factors, with an ideal range for each and a plain-language verdict.
+- **Spots** (`src/config/locations.js`, `src/utils/spotRanking.js`) — five viewpoints around Valencia, ranked by the type of sunset expected; you can add your own.
 
-API fetching (~fetchWeatherData, buildWeekForecast, buildToday) — забирает данные из Open-Meteo, собирает массив на 7 дней. Для каждого дня берёт hourly данные на час заката.
+## Calibrating the score
 
-calcScore() — ⭐ главный блок для калибровки. Формула скоринга. Вот что крутить:
-Что менять
-Где в коде
-Зачем
-Веса факторов
+The formula is meant to be tuned against reality: note the score each evening, look at the actual sunset, and after a couple of weeks adjust the factor weights, the ideal ranges and the verdict thresholds in `scoring.js`.
 
-cs*0.35 + hs*0.20 + vs*0.15...
-Облака слишком доминируют? Уменьши 0.35
+## Stack
 
-Идеальные диапазоны
-humidity >= 55 && humidity <= 75 ? 100
-Если 60% влажности даёт бледный закат — сузь диапазон
+React 18 and Vite. No backend; all data comes from free public APIs.
 
-Баллы за попаданиеc
-loudHigh >= 20 → cs += 50
-Если высокие облака 30% дают крутой результат, а 20% — нет, подвинь порог
+```bash
+npm install
+npm run dev
+```
 
-Пороги вердикта
-if (t >= 81) в getVerdict()
-Слишком часто пишет "иди"? Подними с 81 до 85
-
-getVerdict() — генерирует текстовое объяснение. Набор if/else — добавляй/убирай фразы.
-
-getSpots() — список мест + логика ранжирования. Захардкожены 5 точек Валенсии.
-
-UI-компоненты — ScoreRing, FactorScale, CloudFactor, VerdictBlock, ViewingWindow, WeekCalendar, SpotCard. Чистая визуализация.
-
-Что калибровать в первую очередь
-Каждый вечер: смотри скор → смотри реальный закат → записывай. Через 2 недели поймёшь:
-
-Облачность завышает/занижает? → правь веса в calcScore
-
-Видимость 78 км сегодня — закат бледный? → значит порог visKm > 25 → 40 нужно ужесточить
+> The interface is in Russian.
